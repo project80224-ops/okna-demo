@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Окна и Двери — Продажа и профессиональный монтаж</title>
+    <script src="https://tailwindcss.com"></script>
+    <link href="https://cloudflare.com" rel="stylesheet">
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-xl">
+                    <i class="fa-solid fa-border-all"></i>
+                </div>
+                <div>
+                    <span class="font-bold text-xl tracking-tight text-slate-900 block leading-none">ОКНА<span class="text-blue-600">ПРОФИ</span></span>
+                    <span class="text-xs text-slate-500">Заводское качество и монтаж</span>
+                </div>
+            </div>
+
+            <nav class="hidden md:flex gap-8 text-sm font-medium text-slate-600">
+                <a href="#catalog" class="hover:text-blue-600 transition">Каталог</a>
+                <a href="#calculator" class="hover:text-blue-600 transition">Калькулятор</a>
+                <a href="#portfolio" class="hover:text-blue-600 transition">Наши работы</a>
+                <a href="#benefits" class="hover:text-blue-600 transition">Преимущества</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <div class="hidden sm:block text-right">
+                    <a href="tel:+79000000000" class="font-bold text-slate-900 hover:text-blue-600 transition block">+7 (999) 123-45-67</a>
+                    <span class="text-xs text-emerald-600 flex items-center justify-end gap-1">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Ежедневно 09:00–20:00
+                    </span>
+                </div>
+                <button onclick="openModal('Вызов замерщика (Бесплатно)')" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2.5 rounded-lg shadow-sm transition">
+                    Замер бесплатно
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="relative bg-slate-900 text-white py-20 lg:py-28 overflow-hidden">
+        <div class="absolute inset-0 opacity-30 bg-[url('https://unsplash.com')] bg-cover bg-center"></div>
+        <div class="relative max-w-6xl mx-auto px-4 grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <div class="inline-block bg-blue-600/20 border border-blue-400/30 text-blue-300 text-xs font-semibold px-3 py-1 rounded-full mb-4">
+                    Гарантия на монтаж 5 лет по договору
+                </div>
+                <h1 class="text-4xl lg:text-5xl font-extrabold leading-tight mb-6">
+                    Тёплые окна и надёжные двери <span class="text-blue-400">под ключ</span> за 3 дня
+                </h1>
+                <p class="text-slate-300 text-lg mb-8 max-w-xl">
+                    Прямые поставки с завода без наценок посредников. Бесплатный выезд инженера-замерщика с образцами профилей и отделки в день обращения.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#calculator" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold px-7 py-4 rounded-xl shadow-lg shadow-blue-600/30 transition flex items-center gap-2">
+                        <i class="fa-solid fa-calculator"></i> Рассчитать стоимость
+                    </a>
+                    <button onclick="openModal('Консультация специалиста')" class="bg-white/10 hover:bg-white/20 backdrop-blur text-white font-semibold px-7 py-4 rounded-xl border border-white/20 transition">
+                        Заказать звонок
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white text-slate-800 p-6 sm:p-8 rounded-2xl shadow-2xl max-w-md lg:ml-auto">
+                <span class="text-xs font-bold uppercase tracking-wider text-orange-600 bg-orange-100 px-2.5 py-1 rounded">Акция месяца</span>
+                <h3 class="text-2xl font-bold mt-3 mb-2">Москитная сетка и детский замок в подарок</h3>
+                <p class="text-slate-600 text-sm mb-6">При заказе остекления от 2-х окон или установке входной двери до конца недели.</p>
+                <form onsubmit="submitDemoForm(event, 'Заявка по акции')" class="space-y-3">
+                    <input type="text" required placeholder="Ваше имя" class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:border-blue-600 text-sm">
+                    <input type="tel" required placeholder="+7 (___) ___-__-__" class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:border-blue-600 text-sm">
+                    <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3.5 rounded-lg transition">
+                        Зафиксировать подарок
+                    </button>
+                </form>
+                <p class="text-[11px] text-slate-400 mt-3 text-center">Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="benefits" class="py-12 bg-white border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 text-xl">
+                    <i class="fa-solid fa-ruler-combined"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-900">Бесплатный замер</h4>
+                    <p class="text-sm text-slate-500 mt-1">Точный расчет на месте с учетом особенностей стен</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 text-xl">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-900">Монтаж по ГОСТ</h4>
+                    <p class="text-sm text-slate-500 mt-1">Штатные бригады с опытом от 7 лет. Убираем мусор за собой</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 text-xl">
+                    <i class="fa-solid fa-industry"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-900">Цены от завода</h4>
+                    <p class="text-sm text-slate-500 mt-1">Работаем напрямую с производителями Rehau, KBE, Страж</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 text-xl">
+                    <i class="fa-solid fa-file-signature"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-900">Рассрочка 0%</h4>
+                    <p class="text-sm text-slate-500 mt-1">Без переплат и скрытых комиссий до 6 месяцев</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="calculator" class="py-20 max-w-6xl mx-auto px-4">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <h2 class="text-3xl font-extrabold text-slate-900">Онлайн-калькулятор стоимости</h2>
+            <p class="text-slate-600 mt-2">Выберите параметры, чтобы узнать ориентировочную цену с учетом материалов</p>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 md:p-10 grid lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2 space-y-6">
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">1. Что нужно установить?</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                        <button type="button" onclick="setCalcType('window', this)" class="calc-type-btn active border-2 border-blue-600 bg-blue-50 text-blue-700 font-semibold py-3 px-4 rounded-xl text-sm transition">
+                            Пластиковое окно
+                        </button>
+                        <button type="button" onclick="setCalcType('door_in', this)" class="calc-type-btn border-2 border-slate-200 hover:border-blue-300 text-slate-700 font-semibold py-3 px-4 rounded-xl text-sm transition">
+                            Входная дверь
+                        </button>
+                        <button type="button" onclick="setCalcType('door_room', this)" class="calc-type-btn border-2 border-slate-200 hover:border-blue-300 text-slate-700 font-semibold py-3 px-4 rounded-xl text-sm transition">
+                            Межкомнатная дверь
+                        </button>
+                    </div>
+                </div>
+
+                <div id="window-options" class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">2. Тип конструкции</label>
+                        <select id="win-size" onchange="calculatePrice()" class="w-full p-3 rounded-xl border border-slate-300 bg-white text-sm">
